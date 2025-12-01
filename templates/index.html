@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readability Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="card">
+        <h1>📚 Readability Analyzer</h1>
+        <p class="subtitle">Powered by <strong>Python</strong> & high-performance <strong>C</strong></p>
+
+        <form method="post">
+            <textarea name="user_text" placeholder="Paste your text here...">{{ request.form.get('user_text', '') }}</textarea>
+            <button type="submit">Calculate Grade</button>
+        </form>
+
+        {% if result_text %}
+        <div class="result-box {{ result_class }} show">
+            {{ result_text }}
+        </div>
+        {% endif %}
+        
+        <div class="footer">
+            Architected by <strong>zaruyashar</strong>
+        </div>
+    </div>
+
+</body>
+</html>
