@@ -6,17 +6,25 @@ import sys
 app = Flask(__name__)
 
 # C library
+basedir = os.path.abspath(os.path.dirname(__file__))
+
 if os.name == 'nt':
-    lib_path = os.path.abspath("readability.dll")
+    # Windows
+    lib_path = os.path.join(basedir, "readability.dll")
 else:
-    lib_path = os.path.abspath("libreadability.so")
+    # Linux (PythonAnywhere)
+    lib_path = os.path.join(basedir, "libreadability.so")
+
+# For debugging
+print(f"DEBUG: C Library Path: {lib_path}")
 
 try:
     c_lib = ctypes.CDLL(lib_path)
     c_lib.calculate_grade_level.argtypes = [ctypes.c_char_p]
     c_lib.calculate_grade_level.restype = ctypes.c_int
-except OSError:
-    print(f"HATA: '{lib_path}' bulunamadı.")
+
+except OSError as e:
+    print(f"CRITICAL ERROR: Could not load library at {lib_path}. Detail: {e}")
     sys.exit(1)
 
 def get_grade_from_c(text):
